@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gram Panchayat Khapa - Official Website</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #ff6f00;
+            --accent-color: #1565c0;
+            --light-bg: #f5f5f5;
+            --dark-text: #333;
+            --light-text: #fff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 2rem 0;
+            min-height: 60vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.8)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/689ac78c-c521-495e-a73a-02fa48c6ece4.png') center/cover;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .officials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .official-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .official-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .news-date {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--light-text);
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            color: var(--light-text);
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page.active {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">GPK</div>
+            </div>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#services" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#officials" class="nav-link" data-page="officials">Officials</a></li>
+                    <li><a href="#news" class="nav-link" data-page="news">News</a></li>
+                    <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to Gram Panchayat Khapa</h1>
+                <p>Serving our community with dedication and integrity. Together we build a better tomorrow.</p>
+            </div>
+
+            <div class="section">
+                <h2>About Our Village</h2>
+                <p>Gram Panchayat Khapa is committed to the development and welfare of our community. We strive to provide essential services and maintain the infrastructure while preserving our rich cultural heritage.</p>
+                
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28dccc18-26e4-43db-9c8d-41b4979d9a77.png" alt="Aerial view of Khapa village showing traditional houses, agricultural fields, and community infrastructure">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/710994e1-3f34-40cd-8db6-d1da604e0ac3.png" alt="Community gathering at the gram panchayat office with villagers discussing local issues">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/78e82320-39a3-420f-acb3-19686aa4cd24.png" alt="Local farmers working in their fields showcasing agricultural activities in Khapa">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Quick Links</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3>Apply for Certificate</h3>
+                        <p>Get various certificates like birth, death, and income certificates</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💧</div>
+                        <h3>Water Connection</h3>
+                        <p>Apply for new water connection or report water issues</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Property Tax</h3>
+                        <p>Pay property tax online and check your dues</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="hero" style="background: linear-gradient(rgba(21, 101, 192, 0.9), rgba(21, 101, 192, 0.8)), url('https://placehold.co/1600x900') center/cover;">
+                <h1>About Gram Panchayat Khapa</h1>
+                <p>Our journey towards sustainable development and community welfare</p>
+            </div>
+
+            <div class="section">
+                <h2>Our History</h2>
+                <p>Gram Panchayat Khapa has been serving the community for decades, evolving from a small village administration to a modern local governance body. Our rich history is rooted in tradition while embracing progress.</p>
+                
+                <h3>Key Achievements</h3>
+                <ul>
+                    <li>100% sanitation coverage achieved in 2022</li>
+                    <li>Digital literacy program for villagers</li>
+                    <li>Solar street lights installed across the village</li>
+                    <li>Regular health camps and vaccination drives</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Demographics</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Population</h3>
+                        <p style="font-size: 2rem; color: var(--primary-color); font-weight: bold;">5,200+</p>
+                        <p>Residents served</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Area Coverage</h3>
+                        <p style="font-size: 2rem; color: var(--primary-color); font-weight: bold;">15.2 km²</p>
+                        <p>Total area</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Households</h3>
+                        <p style="font-size: 2rem; color: var(--primary-color); font-weight: bold;">1,150</p>
+                        <p>Families in our community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page">
+            <div class="hero" style="background: linear-gradient(rgba(255, 111, 0, 0.9), rgba(255, 111, 0, 0.8)), url('https://placehold.co/1600x900') center/cover;">
+                <h1>Our Services</h1>
+                <p>Comprehensive services for the welfare and development of our community</p>
+            </div>
+
+            <div class="section">
+                <h2>Essential Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📄</div>
+                        <h3>Certificate Issuance</h3>
+                        <ul>
+                            <li>Birth Certificate</li>
+                            <li>Death Certificate</li>
+                            <li>Income Certificate</li>
+                            <li>Caste Certificate</li>
+                            <li>Domicile Certificate</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🏗️</div>
+                        <h3>Infrastructure</h3>
+                        <ul>
+                            <li>Road Maintenance</li>
+                            <li>Drainage Systems</li>
+                            <li>Street Lighting</li>
+                            <li>Water Supply</li>
+                            <li>Sanitation</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">👥</div>
+                        <h3>Social Welfare</h3>
+                        <ul>
+                            <li>Pension Schemes</li>
+                            <li>Health Camps</li>
+                            <li>Education Support</li>
+                            <li>Employment Guidance</li>
+                            <li>Women Empowerment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Online Services Portal</h2>
+                <p>We are working towards digitizing our services to make them more accessible. Stay tuned for our online portal where you can:</p>
+                <ul>
+                    <li>Apply for certificates online</li>
+                    <li>Pay taxes and utility bills</li>
+                    <li>Register complaints</li>
+                    <li>Track application status</li>
+                    <li>Access important documents</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Officials Page -->
+        <div id="officials" class="page">
+            <div class="hero" style="background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.8)), url('https://placehold.co/1600x900') center/cover;">
+                <h1>Our Team</h1>
+                <p>Meet the dedicated officials serving Gram Panchayat Khapa</p>
+            </div>
+
+            <div class="section">
+                <h2>Executive Committee</h2>
+                <div class="officials-grid">
+                    <div class="official-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/714456af-3282-4dae-8d6b-91a11431e06d.png" alt="Sarpanch of Gram Panchayat Khapa - a respected community leader in traditional attire" class="official-photo">
+                        <h3>Mrs. Kirti Pikalmunde</h3>
+                        <p><strong>Sarpanch</strong></p>
+                        <p>Leading the village administration</p>
+                    </div>
+                    <div class="official-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/382e48af-7d59-4537-b6f1-b305b007139b.png" alt="Up-Sarpanch of Gram Panchayat Khapa - experienced administrator in formal attire" class="official-photo">
+                        <h3>Mr . Rajesh Pikalmunde</h3>
+                        <p><strong>Up-Sarpanch</strong></p>
+                        <p>Deputy village head</p>
+                    </div>
+                    <div class="official-card">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c7475afd-dfad-4fb6-9163-62cc38abc0d9.png" alt="Gram Sevak of Khapa - government officer with official documents" class="official-photo">
+                        <h3>Mr. Mahesh Santoshwar</h3>
+                        <p><strong>Gram Sevak</strong></p>
+                        <p>Administrative officer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Panchayat Members</h2>
+                <div class="officials-grid">
+                    <div class="official-card">
+                        <h3>Ward Members</h3>
+                        <p>Representing all 15 wards of our village</p>
+                        <p><strong>15 Elected Representatives</strong></p>
+                    </div>
+                    <div class="official-card">
+                        <h3>Committee Heads</h3>
+                        <p>Leading various development committees</p>
+                        <p><strong>8 Committee Leaders</strong></p>
+                    </div>
+                    <div class="official-card">
+                        <h3>Support Staff</h3>
+                        <p>Dedicated administrative and field staff</p>
+                        <p><strong>12 Support Personnel</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News Page -->
+        <div id="news" class="page">
+            <div class="hero" style="background: linear-gradient(rgba(156, 39, 176, 0.9), rgba(156, 39, 176, 0.8)), url('https://placehold.co/1600x900') center/cover;">
+                <h1>News & Updates</h1>
+                <p>Stay informed about the latest developments in our village</p>
+            </div>
+
+            <div class="section">
+                <h2>Latest Announcements</h2>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-date">December 15, 2023</div>
+                        <h3>New Water Pipeline Project</h3>
+                        <p>The new water pipeline project has been approved and will benefit over 500 households. Tenders will be opened next week.</p>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">December 10, 2023</div>
+                        <h3>Health Camp Schedule</h3>
+                        <p>Free health checkup camp will be organized on December 20th at the community hall from 9 AM to 4 PM.</p>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">December 5, 2023</div>
+                        <h3>Property Tax Payment</h3>
+                        <p>Last date for property tax payment is December 31st, 2023. Please pay on time to avoid penalties.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Upcoming Events</h2>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-date">January 15, 2024</div>
+                        <h3>Republic Day Celebration</h3>
+                        <p>Join us for the Republic Day parade and cultural program at the village ground.</p>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-date">January 20, 2024</div>
+                        <h3>Village Development Meeting</h3>
+                        <p>Quarterly development review meeting with all ward members and committee heads.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <div class="hero" style="background: linear-gradient(rgba(96, 125, 139, 0.9), rgba(96, 125, 139, 0.8)), url('https://placehold.co/1600x900') center/cover;">
+                <h1>Contact Us</h1>
+                <p>We're here to serve you. Get in touch with us</p>
+            </div>
+
+            <div class="section">
+                <h2>Visit Our Office</h2>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3>📞 Phone</h3>
+                        <p><strong>Office:</strong> +91-XXXXX-XXXXX</p>
+                        <p><strong>Emergency:</strong> +91-XXXXX-XXXXX</p>
+                    </div>
+                    <div class="contact-card">
+                        <h3>📧 Email</h3>
+                        <p><strong>General:</strong> info@grampanchayatkhapa.gov.in</p>
+                        <p><strong>Complaints:</strong> complaints@grampanchayatkhapa.gov.in</p>
+                    </div>
+                    <div class="contact-card">
+                        <h3>🏢 Address</h3>
+                        <p>Gram Panchayat Office<br>
+                        Khapa Village<br>
+                        District - ________<br>
+                        State - Maharashtra<br>
+                        PIN Code: 441XXX</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Office Hours</h2>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3>⏰ Timing</h3>
+                        <p><strong>Monday to Saturday:</strong> 9:00 AM - 5:00 PM</p>
+                        <p><strong>Sunday:</strong> Closed</p>
+                        <p><strong>Lunch Break:</strong> 1:00 PM - 2:00 PM</p>
+                    </div>
+                    <div class="contact-card">
+                        <h3>📅 Holiday Schedule</h3>
+                        <p>All government holidays observed</p>
+                        <p>Second Saturday of every month: Closed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Quick Contact Form</h2>
+                <form style="max-width: 600px; margin: 0 auto;">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Name</label>
+                        <input type="text" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Phone</label>
+                        <input type="tel" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Message</label>
+                        <textarea style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; height: 100px;"></textarea>
+                    </div>
+                    <button type="submit" style="background: var(--primary-color); color: white; padding: 0.75rem 2rem; border: none; border-radius: 4px; cursor: pointer;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Gram Panchayat Khapa</h3>
+                    <p>Dedicated to serving our community with transparency and efficiency.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" class="nav-link" style="color: white;">Home</a></li>
+                        <li><a href="#about" class="nav-link" style="color: white;">About</a></li>
+                        <li><a href="#services" class="nav-link" style="color: white;">Services</a></li>
+                        <li><a href="#contact" class="nav-link" style="color: white;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>© 2023 Gram Panchayat Khapa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update active link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            // Add click event to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update URL hash
+                    window.location.hash = pageId;
+                });
+            });
+            
+            // Check URL hash on load
+            if (window.location.hash) {
+                const pageId = window.location.hash.substring(1);
+                if (document.getElementById(pageId)) {
+                    showPage(pageId);
+                }
+            }
+            
+            // Handle browser back/forward buttons
+            window.addEventListener('hashchange', function() {
+                const pageId = window.location.hash.substring(1);
+                if (document.getElementById(pageId)) {
+                    showPage(pageId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
